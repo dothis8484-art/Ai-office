@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FAF6F0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="구동사 노트">
+<meta name="robots" content="noindex,nofollow">
+<title>데일리 영어 구동사 · Phrasal Verbs</title>
+<style>
+  :root{
+    --bg:#FAF6F0;
+    --card:#FFFFFF;
+    --ink:#2B2521;
+    --ink-2:#574C43;
+    --muted:#8C8075;
+    --line:#EDE4D9;
+    --accent:#C4714B;
+    --accent-soft:#FBEDE2;
+    --ok:#3E7A55;
+    --radius:20px;
+    --shadow:0 1px 2px rgba(70,45,25,.04), 0 8px 24px rgba(70,45,25,.055);
+    --maxw:680px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  [hidden]{display:none !important}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR",system-ui,"Segoe UI",sans-serif;
+    font-size:16px;line-height:1.62;-webkit-font-smoothing:antialiased;
+    padding-bottom:calc(24px + env(safe-area-inset-bottom));
+  }
+  h1,h2,h3{margin:0;line-height:1.35;letter-spacing:-.02em}
+  p{margin:0}
+  ul{margin:0;padding:0;list-style:none}
+  button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 18px}
+  .en-font{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif}
+
+  /* hero */
+  .hero{
+    background:
+      radial-gradient(120% 90% at 0% 0%, #FFF6EC 0%, rgba(255,246,236,0) 60%),
+      linear-gradient(165deg,#FBEFE2 0%, #F8E7D8 55%, #F4E3D6 100%);
+    padding:calc(26px + env(safe-area-inset-top)) 0 24px;
+    border-bottom:1px solid #F0E1D2;
+  }
+  .hero .kicker{
+    display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:#8A5A3B;
+    background:rgba(255,255,255,.72);border:1px solid rgba(196,113,75,.18);
+    padding:5px 11px;border-radius:999px;margin-bottom:13px;
+  }
+  .hero .kicker .dot{width:6px;height:6px;border-radius:50%;background:#6E9E6F;box-shadow:0 0 0 3px rgba(110,158,111,.16)}
+  .hero h1{font-size:25px;font-weight:800;letter-spacing:-.035em;color:#3A2B21}
+  .hero h1 span{display:block;font-size:14px;font-weight:700;letter-spacing:.01em;color:#9A755C;margin-top:4px}
+  .hero .sub{margin-top:9px;font-size:13.5px;color:#8B6A55;font-weight:500}
+
+  /* progress */
+  .meter{display:flex;align-items:center;gap:11px;margin-top:18px}
+  .bar{flex:1;height:8px;border-radius:99px;background:rgba(255,255,255,.75);overflow:hidden;border:1px solid rgba(196,113,75,.12)}
+  .bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#D98A5F,#C4714B);transition:width .35s ease}
+  .meter b{font-size:13px;font-weight:800;color:#8A5A3B;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+  main{padding:20px 0 8px}
+
+  /* segmented control */
+  .seg{
+    display:flex;gap:6px;background:#F3EAE0;border-radius:14px;padding:4px;margin-bottom:18px;
+    position:sticky;top:0;z-index:20;
+  }
+  .seg button{flex:1;padding:10px 6px;border-radius:11px;font-size:13.5px;font-weight:700;color:#8B7565}
+  .seg button[aria-selected="true"]{background:#fff;color:var(--ink);box-shadow:0 1px 4px rgba(90,60,35,.12)}
+
+  .sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 2px 11px}
+  .sec-head h2{font-size:16.5px;font-weight:800;letter-spacing:-.025em}
+  .sec-head .side{font-size:12px;color:var(--muted);font-weight:600;white-space:nowrap}
+
+  /* list */
+  .verb{
+    background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);
+    padding:16px 16px 13px;margin-bottom:11px;
+  }
+  .verb.done{border-color:#CFE3D5;background:#FCFEFC}
+  .verb-head{display:flex;align-items:flex-start;gap:10px}
+  .verb-head .txt{flex:1;min-width:0}
+  .phrase{font-size:18px;font-weight:800;letter-spacing:-.01em;color:#33261E}
+  .meaning{margin-top:2px;font-size:13.5px;font-weight:700;color:var(--accent)}
+  .tip{font-size:11.5px;color:#B39A87;font-weight:600;margin-top:3px}
+  .speak{
+    flex:0 0 auto;width:42px;height:42px;border-radius:13px;background:var(--accent-soft);
+    display:grid;place-items:center;font-size:17px;border:1px solid #F2DACA;
+  }
+  .speak:active{background:#F3D9C6}
+  .ex{margin-top:9px;background:#FBF7F2;border-radius:12px;padding:10px 12px}
+  .ex .row{display:flex;gap:8px;align-items:flex-start}
+  .ex .en-s{flex:1;min-width:0;font-size:13.5px;font-weight:600;color:#33261E;line-height:1.55}
+  .ex .ko{display:block;color:#9B8A7C;font-size:12.5px;margin-top:3px}
+  .say{
+    flex:0 0 auto;width:30px;height:30px;border-radius:9px;background:#fff;border:1px solid #F0E1D3;
+    display:grid;place-items:center;font-size:12.5px;color:#A5765A;margin-top:-1px;
+  }
+  .say:active{background:#FBEDE2}
+  .verb-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:11px}
+  .check{
+    display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:700;color:#8B7565;
+    border:1px solid #E8DCCF;border-radius:99px;padding:7px 13px;background:#fff;margin-left:auto;
+  }
+  .check[aria-pressed="true"]{background:#EAF4EC;border-color:#CBE2D0;color:#37724C}
+  .check .box{width:15px;height:15px;border-radius:5px;border:1.5px solid #D6C4B2;display:grid;place-items:center;font-size:10px;color:#fff}
+  .check[aria-pressed="true"] .box{background:#5E9A73;border-color:#5E9A73}
+
+  /* flashcard */
+  .counter{text-align:center;font-size:12.5px;font-weight:700;color:var(--muted);margin:0 0 10px;font-variant-numeric:tabular-nums}
+  .flash{
+    background:linear-gradient(170deg,#FFFDFB,#FBF2E9);border:1px solid #EFE0D1;border-radius:22px;
+    box-shadow:var(--shadow);padding:26px 20px;min-height:250px;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;text-align:center;gap:10px;width:100%;
+  }
+  .flash .big{font-size:23px;font-weight:800;letter-spacing:-.02em;line-height:1.45}
+  .flash .big.ko{font-size:18px;color:#3A2B21}
+  .flash .hint{font-size:12.5px;color:#B09A86;font-weight:600}
+  .flash .ex{text-align:left;width:100%;background:rgba(255,255,255,.72)}
+  .flash .tip{color:#A98B76;text-align:center}
+  .flash .speak{margin:6px auto 0;width:auto;padding:0 15px;height:38px;gap:6px;display:inline-flex;align-items:center;font-size:13px;font-weight:700}
+  .flash-actions{display:flex;gap:8px;margin-top:14px}
+  .flash-actions button{flex:1;padding:13px;border-radius:14px;font-size:14px;font-weight:700;background:#fff;border:1px solid var(--line)}
+  .flash-actions button.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .flash-actions button:active{background:#FAF5EF}
+  .know-btn{width:100%;margin-top:8px;padding:13px;border-radius:14px;font-size:14px;font-weight:700;background:#fff;border:1px solid var(--line);color:#8B7565}
+  .know-btn[aria-pressed="true"]{background:#EAF4EC;border-color:#CBE2D0;color:#37724C}
+
+  /* quiz */
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:18px}
+  .quiz-q{font-size:16px;font-weight:700;line-height:1.6;margin-bottom:14px;color:#3A2B21}
+  .opt{
+    display:block;width:100%;text-align:left;padding:14px 16px;border-radius:14px;border:1px solid var(--line);
+    background:#fff;font-size:15px;font-weight:600;margin-bottom:9px;line-height:1.4;
+  }
+  .opt:active{background:#FAF5EF}
+  .opt.correct{background:#EDF6EF;border-color:#B9D8C3;color:#2F6B45}
+  .opt.wrong{background:#FBEDEC;border-color:#EBC7C3;color:#9B4A40}
+  .quiz-fb{font-size:13.5px;font-weight:700;margin-top:4px;min-height:22px;line-height:1.5}
+  .quiz-fb.good{color:var(--ok)}
+  .quiz-fb.bad{color:#A8574B}
+  .next-btn{width:100%;padding:13px;border-radius:14px;font-size:14px;font-weight:700;background:var(--accent);color:#fff;margin-top:10px}
+  .result{text-align:center;padding:10px 0}
+  .result .score{font-size:26px;font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums}
+  .result p{font-size:13.5px;color:var(--muted);margin-top:6px}
+
+  .note{
+    display:flex;gap:9px;align-items:flex-start;margin-top:18px;
+    background:#FFF9F2;border:1px dashed #EBD6C2;border-radius:14px;
+    padding:12px 14px;font-size:12.5px;color:#8A6B55;line-height:1.6;
+  }
+  .note b{color:#7A553C}
+  footer{max-width:var(--maxw);margin:0 auto;padding:18px 18px 8px;font-size:11.5px;color:#B0A091;text-align:center;line-height:1.6}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="kicker"><span class="dot"></span>매일 1개씩, 5개 표현</span>
+    <h1>데일리 영어 구동사<span>Phrasal Verbs</span></h1>
+    <p class="sub">뜻 · 뉘앙스 · 예문을 듣고, 카드와 퀴즈로 복습해요</p>
+    <div class="meter">
+      <div class="bar"><i id="verbBar"></i></div>
+      <b id="verbMeter">0 / 5 외움</b>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="seg" role="tablist" aria-label="학습 모드">
+    <button role="tab" data-mode="list" aria-selected="true">목록</button>
+    <button role="tab" data-mode="card" aria-selected="false">카드</button>
+    <button role="tab" data-mode="quiz" aria-selected="false">퀴즈</button>
+  </div>
+
+  <!-- ===== 목록 ===== -->
+  <section id="modeList">
+    <div class="sec-head"><h2>이번 주 표현</h2><span class="side">5개 · 발음 듣기</span></div>
+    <div id="listWrap"></div>
+    <div class="note">
+      <span>💡</span>
+      <div><b>외웠어요</b> 체크는 이 브라우저에만 저장돼요. 다른 기기와는 공유되지 않아요.</div>
+    </div>
+  </section>
+
+  <!-- ===== 카드 ===== -->
+  <section id="modeCard" hidden>
+    <p class="counter" id="cardCount">1 / 5</p>
+    <div class="flash" id="flash" role="button" tabindex="0" aria-label="카드를 눌러 뜻 보기">
+      <span class="big en-font" id="flashFront">come down with</span>
+      <span class="hint" id="flashHint">눌러서 뜻 보기</span>
+      <div id="flashBack" hidden style="width:100%"></div>
+    </div>
+    <div class="flash-actions">
+      <button id="cardPrev">← 이전</button>
+      <button class="primary" id="cardFlip">뒤집기</button>
+      <button id="cardNext">다음 →</button>
+    </div>
+    <button class="know-btn" id="cardKnow" aria-pressed="false">✓ 외웠어요</button>
+    <div class="note">
+      <span>💡</span>
+      <div>앞면은 영어, 뒷면은 뜻과 예문이에요. 카드를 눌러도 뒤집혀요.</div>
+    </div>
+  </section>
+
+  <!-- ===== 퀴즈 ===== -->
+  <section id="modeQuiz" hidden>
+    <div class="card">
+      <p class="counter" id="quizCount">1 / 5</p>
+      <p class="quiz-q" id="quizQ">문제를 준비하고 있어요…</p>
+      <div id="quizOpts"></div>
+      <p class="quiz-fb" id="quizFb"></p>
+      <button class="next-btn" id="quizNext" hidden>다음 문제 →</button>
+      <div class="result" id="quizResult" hidden>
+        <p class="score" id="quizScore"></p>
+        <p id="quizMsg"></p>
+        <button class="next-btn" id="quizAgain">다시 풀기</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>데일리 영어 구동사 · 체크 상태는 이 기기 브라우저에만 저장</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- storage ---------- */
+  var KEY = "pv.mastery.v1";
+  var OLD = "jdash.verbs.v1";
+  function load(key){
+    try{ return JSON.parse(localStorage.getItem(key) || "{}") || {}; }
+    catch(e){ return {}; }
+  }
+  function save(key, obj){
+    try{ localStorage.setItem(key, JSON.stringify(obj)); }catch(e){}
+  }
+  var mastery = load(KEY);
+  if(!Object.keys(mastery).length){ mastery = load(OLD); }
+
+  /* ---------- speech ---------- */
+  var voice = null;
+  function pickVoice(){
+    if(!window.speechSynthesis) return;
+    var vs = speechSynthesis.getVoices() || [];
+    for(var i=0;i<vs.length;i++){
+      if(/en[-_]US/i.test(vs[i].lang)){ voice = vs[i]; return; }
+    }
+    for(var j=0;j<vs.length;j++){
+      if(/^en/i.test(vs[j].lang)){ voice = vs[j]; return; }
+    }
+  }
+  if(window.speechSynthesis){
+    pickVoice();
+    if(typeof speechSynthesis.onvoiceschanged !== "undefined"){
+      speechSynthesis.onvoiceschanged = pickVoice;
+    }
+  }
+  function speak(text){
+    if(!window.speechSynthesis || !window.SpeechSynthesisUtterance){
+      alert("이 브라우저에서는 음성 재생이 지원되지 않아요.");
+      return;
+    }
+    try{
+      speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(text);
+      u.lang = "en-US";
+      u.rate = 0.88;
+      if(voice) u.voice = voice;
+      speechSynthesis.speak(u);
+    }catch(e){}
+  }
+
+  /* ---------- data ---------- */
+  var VERBS = [
+    {
+      id:"come-down-with",
+      phrase:"come down with",
+      meaning:"~에 걸리다 (병에)",
+      tip:"감기·장염처럼 병에 걸려 몸이 아플 때",
+      examples:[
+        {en:"Many people come down with the flu in winter.", ko:"많은 사람들이 겨울에 독감에 걸린다."},
+        {en:"I came down with a stomach bug last week.", ko:"지난주에 장염에 걸렸다."}
+      ]
+    },
+    {
+      id:"put-off",
+      phrase:"put off",
+      meaning:"~을 미루다",
+      tip:"일정·할 일을 뒤로 밀 때. 사람 목적어가 오면 put it off처럼 사이에 넣어요",
+      examples:[
+        {en:"I put off my break until the work was done.", ko:"일이 끝날 때까지 쉬는 걸 미뤘다."},
+        {en:"Don't put off your check-up any longer.", ko:"건강검진을 더는 미루지 마세요."}
+      ]
+    },
+    {
+      id:"follow-up-on",
+      phrase:"follow up on / follow up with",
+      meaning:"~을 챙기다 · ~에게 후속 연락하다",
+      tip:"on은 일·결과, with는 사람",
+      examples:[
+        {en:"I'll follow up on the results next week.", ko:"다음 주에 결과를 챙겨 볼게요."},
+        {en:"I usually follow up with the client within two or three days.", ko:"보통 2~3일 안에 고객에게 후속 연락을 한다."}
+      ]
+    },
+    {
+      id:"brush-up-on",
+      phrase:"brush up on",
+      meaning:"~을 다시 익히다 · 감각을 되살리다",
+      tip:"잊고 있던 기초·기술·지식을 짧게 되살릴 때",
+      examples:[
+        {en:"I'm brushing up on my English every day.", ko:"매일 영어를 다시 익히고 있다."},
+        {en:"Let's brush up on the basics before the exam.", ko:"시험 전에 기본기를 다시 익혀 봅시다."}
+      ]
+    },
+    {
+      id:"keep-up-with",
+      phrase:"keep up with",
+      meaning:"~에 뒤처지지 않고 따라가다",
+      tip:"속도·수준을 놓치지 않을 때",
+      examples:[
+        {en:"I brush up on my English to keep up with the class.", ko:"반을 따라가려고 영어를 다시 익힌다."},
+        {en:"It's hard to keep up with all the changes.", ko:"모든 변화를 따라가기는 쉽지 않다."}
+      ]
+    }
+  ];
+
+  function isKnown(id){ return !!mastery[id]; }
+  function setKnown(id, on){
+    if(on) mastery[id] = true; else delete mastery[id];
+    save(KEY, mastery); save(OLD, mastery);
+    renderMeter();
+  }
+  function knownCount(){
+    var n = 0;
+    for(var i=0;i<VERBS.length;i++){ if(mastery[VERBS[i].id]) n++; }
+    return n;
+  }
+
+  function el(tag, cls, text){
+    var e = document.createElement(tag);
+    if(cls) e.className = cls;
+    if(text != null) e.textContent = text;
+    return e;
+  }
+
+  /* ---------- meter ---------- */
+  function renderMeter(){
+    var n = knownCount(), total = VERBS.length;
+    var bar = document.getElementById("verbBar");
+    var mt = document.getElementById("verbMeter");
+    if(bar) bar.style.width = (n / total * 100) + "%";
+    if(mt) mt.textContent = n + " / " + total + " 외움";
+  }
+
+  /* ---------- list ---------- */
+  var listWrap = document.getElementById("listWrap");
+  function exampleBox(ex, spaced){
+    var box = el("div", "ex");
+    if(spaced) box.style.marginRight = "0";
+    var row = el("div", "row");
+    var txt = el("div", "en-s en-font", ex.en);
+    txt.appendChild(el("span", "ko", ex.ko));
+    var sp = el("button", "say", "🔉");
+    sp.setAttribute("aria-label", "예문 발음 듣기");
+    sp.addEventListener("click", function(ev){ ev.stopPropagation(); speak(ex.en); });
+    row.appendChild(txt); row.appendChild(sp);
+    box.appendChild(row);
+    return box;
+  }
+  function renderList(){
+    listWrap.innerHTML = "";
+    VERBS.forEach(function(vb){
+      var card = el("article", "verb");
+      if(isKnown(vb.id)) card.classList.add("done");
+
+      var head = el("div", "verb-head");
+      var txt = el("div", "txt");
+      txt.appendChild(el("div", "phrase en-font", vb.phrase));
+      txt.appendChild(el("div", "meaning", vb.meaning));
+      txt.appendChild(el("div", "tip", vb.tip));
+      var sp = el("button", "speak", "🔊");
+      sp.setAttribute("aria-label", vb.phrase + " 발음 듣기");
+      sp.addEventListener("click", function(){ speak(vb.phrase); });
+      head.appendChild(txt); head.appendChild(sp);
+      card.appendChild(head);
+
+      vb.examples.forEach(function(ex){ card.appendChild(exampleBox(ex)); });
+
+      var foot = el("div", "verb-foot");
+      var chk = el("button", "check");
+      chk.setAttribute("aria-pressed", isKnown(vb.id) ? "true" : "false");
+      var box = el("span", "box en-font", isKnown(vb.id) ? "✓" : "");
+      chk.appendChild(box);
+      chk.appendChild(document.createTextNode("외웠어요"));
+      chk.addEventListener("click", function(){
+        var on = chk.getAttribute("aria-pressed") !== "true";
+        chk.setAttribute("aria-pressed", on ? "true" : "false");
+        box.textContent = on ? "✓" : "";
+        card.classList.toggle("done", on);
+        setKnown(vb.id, on);
+        syncCardKnow();
+      });
+      foot.appendChild(chk);
+      card.appendChild(foot);
+
+      listWrap.appendChild(card);
+    });
+  }
+
+  /* ---------- flashcards ---------- */
+  var cardIdx = 0, flipped = false;
+  var flashEl = document.getElementById("flash");
+  var flashFront = document.getElementById("flashFront");
+  var flashBack = document.getElementById("flashBack");
+  var flashHint = document.getElementById("flashHint");
+  var cardCount = document.getElementById("cardCount");
+  var cardKnow = document.getElementById("cardKnow");
+
+  function syncCardKnow(){
+    var on = isKnown(VERBS[cardIdx].id);
+    cardKnow.setAttribute("aria-pressed", on ? "true" : "false");
+    cardKnow.textContent = on ? "✓ 외운 표현" : "✓ 외웠어요";
+  }
+  function renderCard(){
+    var vb = VERBS[cardIdx];
+    flipped = false;
+    flashFront.hidden = false;
+    flashFront.textContent = vb.phrase;
+    flashBack.hidden = true;
+    flashBack.innerHTML = "";
+    flashHint.hidden = false;
+    cardCount.textContent = (cardIdx + 1) + " / " + VERBS.length;
+    syncCardKnow();
+  }
+  function flip(){
+    var vb = VERBS[cardIdx];
+    if(flipped){ renderCard(); return; }
+    flipped = true;
+    flashFront.hidden = true;
+    flashHint.hidden = true;
+    flashBack.hidden = false;
+    flashBack.innerHTML = "";
+    flashBack.appendChild(el("div", "big ko", vb.meaning));
+    flashBack.appendChild(el("div", "tip", vb.tip));
+    vb.examples.forEach(function(ex){ flashBack.appendChild(exampleBox(ex)); });
+    var sp = el("button", "speak en-font", "🔊 발음");
+    sp.addEventListener("click", function(ev){ ev.stopPropagation(); speak(vb.phrase); });
+    flashBack.appendChild(sp);
+  }
+  flashEl.addEventListener("click", flip);
+  flashEl.addEventListener("keydown", function(ev){
+    if(ev.key === "Enter" || ev.key === " "){ ev.preventDefault(); flip(); }
+  });
+  document.getElementById("cardFlip").addEventListener("click", flip);
+  document.getElementById("cardPrev").addEventListener("click", function(){
+    cardIdx = (cardIdx - 1 + VERBS.length) % VERBS.length; renderCard();
+  });
+  document.getElementById("cardNext").addEventListener("click", function(){
+    cardIdx = (cardIdx + 1) % VERBS.length; renderCard();
+  });
+  cardKnow.addEventListener("click", function(){
+    var vb = VERBS[cardIdx];
+    var on = !isKnown(vb.id);
+    setKnown(vb.id, on);
+    syncCardKnow();
+    renderList();
+  });
+
+  /* ---------- quiz ---------- */
+  var quiz = { order:[], i:0, score:0, answered:false };
+  var qQ = document.getElementById("quizQ");
+  var qOpts = document.getElementById("quizOpts");
+  var qFb = document.getElementById("quizFb");
+  var qNext = document.getElementById("quizNext");
+  var qCount = document.getElementById("quizCount");
+  var qResult = document.getElementById("quizResult");
+
+  function shuffle(a){
+    var arr = a.slice();
+    for(var i=arr.length-1;i>0;i--){
+      var j = Math.floor(Math.random()*(i+1));
+      var t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+    }
+    return arr;
+  }
+  function startQuiz(){
+    quiz.order = shuffle(VERBS.map(function(_, i){ return i; }));
+    quiz.i = 0; quiz.score = 0;
+    qResult.hidden = true;
+    qNext.hidden = true;
+    renderQuestion();
+  }
+  function renderQuestion(){
+    var vb = VERBS[quiz.order[quiz.i]];
+    quiz.answered = false;
+    qCount.textContent = (quiz.i + 1) + " / " + VERBS.length;
+    qQ.textContent = "‘" + vb.meaning + "’ 에 해당하는 표현은?";
+    qFb.textContent = "";
+    qFb.className = "quiz-fb";
+    qNext.hidden = true;
+
+    var others = VERBS.filter(function(o){ return o.id !== vb.id; }).map(function(o){ return o.phrase; });
+    var opts = shuffle([vb.phrase].concat(shuffle(others).slice(0, 3)));
+    qOpts.innerHTML = "";
+    opts.forEach(function(p){
+      var b = el("button", "opt en-font", p);
+      b.addEventListener("click", function(){
+        if(quiz.answered) return;
+        quiz.answered = true;
+        var right = (p === vb.phrase);
+        var all = qOpts.querySelectorAll(".opt");
+        for(var k=0;k<all.length;k++){
+          if(all[k].textContent === vb.phrase) all[k].classList.add("correct");
+          else if(all[k] === b) all[k].classList.add("wrong");
+        }
+        if(right){
+          quiz.score++;
+          qFb.textContent = "정답! " + vb.meaning + " · " + vb.tip;
+          qFb.className = "quiz-fb good";
+        } else {
+          qFb.textContent = "아쉬워요. 정답은 " + vb.phrase + " — " + vb.meaning;
+          qFb.className = "quiz-fb bad";
+        }
+        qNext.hidden = false;
+        qNext.textContent = (quiz.i === VERBS.length - 1) ? "결과 보기 →" : "다음 문제 →";
+      });
+      qOpts.appendChild(b);
+    });
+  }
+  qNext.addEventListener("click", function(){
+    if(quiz.i < VERBS.length - 1){ quiz.i++; renderQuestion(); return; }
+    qOpts.innerHTML = "";
+    qQ.textContent = "";
+    qFb.textContent = "";
+    qNext.hidden = true;
+    document.getElementById("quizScore").textContent = quiz.score + " / " + VERBS.length + " 정답";
+    document.getElementById("quizMsg").textContent =
+      quiz.score === VERBS.length ? "완벽해요! 오늘은 여기까지." :
+      quiz.score >= 3 ? "좋아요. 틀린 표현만 목록에서 한 번 더 보면 돼요." :
+      "카드 모드로 한 바퀴 돌고 다시 와 볼까요?";
+    qResult.hidden = false;
+    qCount.textContent = "결과";
+  });
+  document.getElementById("quizAgain").addEventListener("click", startQuiz);
+
+  /* ---------- mode switch ---------- */
+  var modeBtns = document.querySelectorAll(".seg [data-mode]");
+  var modeList = document.getElementById("modeList");
+  var modeCard = document.getElementById("modeCard");
+  var modeQuiz = document.getElementById("modeQuiz");
+  var MODES = ["list", "card", "quiz"];
+  function setMode(mode){
+    if(MODES.indexOf(mode) < 0) mode = "list";
+    for(var i=0;i<modeBtns.length;i++){
+      modeBtns[i].setAttribute("aria-selected", modeBtns[i].getAttribute("data-mode") === mode ? "true" : "false");
+    }
+    modeList.hidden = mode !== "list";
+    modeCard.hidden = mode !== "card";
+    modeQuiz.hidden = mode !== "quiz";
+    if(mode === "card") renderCard();
+    if(mode === "quiz") startQuiz();
+    if(history.replaceState) history.replaceState(null, "", "#" + mode);
+    window.scrollTo(0, 0);
+    renderMeter();
+  }
+  for(var m=0;m<modeBtns.length;m++){
+    modeBtns[m].addEventListener("click", function(){ setMode(this.getAttribute("data-mode")); });
+  }
+
+  /* ---------- boot ---------- */
+  renderList();
+  renderMeter();
+  renderCard();
+  var hash = (location.hash || "").replace("#", "");
+  if(MODES.indexOf(hash) >= 0) setMode(hash);
+})();
+</script>
+</body>
+</html>
