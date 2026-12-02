@@ -773,11 +773,12 @@ function pickVoice(){
   return null;
 }
 var qToken = 0;
-function stopSpeech(){
+function stopSpeech(keepPlayAll){
   qToken++;
   if(SPEAK_SUPPORTED){ try{ window.speechSynthesis.cancel(); }catch(e){} }
   var els = document.querySelectorAll(".playbtn.speaking, .lrow.playing");
   for(var i = 0; i < els.length; i++){ els[i].classList.remove("speaking"); els[i].classList.remove("playing"); }
+  if(keepPlayAll) return;
   var pb = document.getElementById("playAll");
   if(pb && pb.dataset.on === "1"){
     pb.dataset.on = "0";
@@ -805,7 +806,7 @@ function speakOne(text, rate, onStart, onEnd){
 }
 function speakQueue(texts, rate, onIndex, onDone){
   if(!SPEAK_SUPPORTED){ if(onDone) onDone(); return; }
-  stopSpeech();
+  stopSpeech(true);
   var token = qToken, i = 0;
   function next(){
     if(token !== qToken) return;
@@ -942,7 +943,8 @@ function playWholeSituation(){
   var sit = SITMAP[state.sit];
   var texts = sit.sentences.map(function(x){ return x.en; });
   var btn = document.getElementById("playAll");
-  if(btn.dataset.on === "1"){ stopSpeech(); btn.dataset.on = "0"; btn.innerHTML = "<span>🔊</span> 전체 듣기"; return; }
+  if(btn.dataset.on === "1"){ stopSpeech(); return; }
+  stopSpeech(true);
   btn.dataset.on = "1";
   btn.innerHTML = "<span>⏹</span> 멈추기";
   speakQueue(texts, state.speed,
